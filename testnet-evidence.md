@@ -7,6 +7,7 @@ no real funds, not audited. Machine-readable copy: `src/testnet-evidence.json`
 - Program: Community Scholarship Fund — December 2026 Round — 1000 XLM, 8 recipients
 - Organizer: `GDLOIJOAPVYEWQM2IBYLRSXSMK7ZDKAZ4CH3V37TMK3WXLJJTPPOKLF3`
 - Commitment SHA-256: `5b9084de08a3ab9c75e08e28285aed543ec63004b85108ee5f66c056c4b8ead4`
+- Commitment recorded: 2026-12-20T12:13:56Z (19:13:56 WIB), ledger 6349036, by organizer `GDLOIJOAPVYEWQM2IBYLRSXSMK7ZDKAZ4CH3V37TMK3WXLJJTPPOKLF3` — before the envelope transactions (ledgers 6349037/6349038). Timestamp source: Horizon testnet `created_at` for the commitment tx.
 - Main claim deadline: 2026-12-27T12:12:40.000Z
 - Accelerated expiry deadline (student-006/007 only): 2026-12-20T12:15:10.000Z
 

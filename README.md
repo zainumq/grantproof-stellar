@@ -78,7 +78,8 @@ with spreadsheet formula-injection escaping.
 **Live testnet evidence (20 Dec 2026)** — a full 1,000 XLM scholarship round
 ran on Stellar testnet: commitment memo-hash recorded before disbursement
 ([tx `dfc6fc4952f0ac19…`](https://stellar.expert/explorer/testnet/tx/dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc),
-ledger 6349036), 8 claimable-balance envelopes created,
+ledger 6349036, 2026-12-20T12:13:56Z / 19:13:56 WIB, by the organizer below —
+before the envelope ledgers 6349037/6349038), 8 claimable-balance envelopes created,
 3 recipients claimed, 1 envelope expired unclaimed, 1 was reclaimed by the
 organizer after expiry, 3 remain pending until 2026-12-27.
 Two envelopes used an accelerated 150-second deadline so expiry + reclaim
@@ -93,7 +94,7 @@ Organizer (demo): `GDLOIJOAPVYEWQM2IBYLRSXSMK7ZDKAZ4CH3V37TMK3WXLJJTPPOKLF3`.
 
 ```bash
 npm install       # @stellar/stellar-sdk (unsigned XDR + testnet evidence scripts)
-npm test          # validation, commitment, live-status mapping, API (mocked Horizon)
+npm test          # validation, commitment, live-status mapping, API + failure modes (mocked Horizon)
 npm start         # http://localhost:8787 — public report, verify, claim check, dry-run
 ```
 

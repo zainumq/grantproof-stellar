@@ -79,7 +79,14 @@
     published demo list (<code>examples/demo-recipients.csv</code>) — press verify, then
     try swapping two amounts and verify again to see it fail.</p>
     <div class="hash"><code id="hash">…</code></div>
-    <p class="sub" id="commitTx"></p>
+    <div class="result info" id="commitTx" style="display:block">
+      <strong>Commitment provenance.</strong> Recorded on Stellar testnet by organizer
+      <code>GDLOIJOAPVYEWQM2IBYLRSXSMK7ZDKAZ4CH3V37TMK3WXLJJTPPOKLF3</code>
+      in ledger <strong>6349036</strong> at 2026-12-20T12:13:56Z (19:13:56 WIB) —
+      <strong>before the envelope transactions</strong> (ledgers 6349037/6349038), so the
+      recipient list was locked before any grant envelope existed. Tx
+      <a href="https://stellar.expert/explorer/testnet/tx/dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc" target="_blank" rel="noopener"><code>dfc6fc4952f0ac19…</code></a>
+    </div>
     <textarea id="publishedCsv" rows="9" aria-label="Published recipient list CSV"></textarea>
     <p><button id="verifyBtn" type="button">Verify published list against commitment</button></p>
     <div class="result" id="verifyResult" role="status"></div>
@@ -158,8 +165,13 @@ function renderReport(d) {
     (d.horizonError ? ` · Horizon error: ${d.horizonError}` : '');
   document.getElementById('hash').textContent = d.commitmentSha256;
   const ct = d.evidence.commitmentTx;
+  const prov = d.plan?.onChainCommitment ?? {};
   document.getElementById('commitTx').innerHTML =
-    `Recorded on Stellar testnet before disbursement — ledger ${ct.ledger}, tx ` +
+    `<strong>Commitment provenance.</strong> Recorded on Stellar testnet by organizer ` +
+    `<code>${esc(prov.organizer ?? d.evidence.organizer)}</code> in ledger <strong>${ct.ledger}</strong> ` +
+    `at ${esc(prov.recordedAtUtc ?? ct.createdAt ?? '')} (${esc(prov.recordedAtWib ?? '')}) — ` +
+    `<strong>before the envelope transactions</strong> (ledgers ${(prov.envelopeLedgers ?? []).join('/')}), ` +
+    `so the recipient list was locked before any grant envelope existed. Tx ` +
     `<a href="${ct.explorer}" target="_blank" rel="noopener"><code>${ct.hash.slice(0,16)}…</code></a>`;
   document.getElementById('rows').innerHTML = rep.rows.map(r => `<tr>
     <td><code>${esc(r.id)}</code></td><td>${fmt(r.amount)} ${esc(asset)}</td>

@@ -14,7 +14,9 @@
     "hash": "dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc",
     "ledger": 6349036,
     "successful": true,
-    "explorer": "https://stellar.expert/explorer/testnet/tx/dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc"
+    "explorer": "https://stellar.expert/explorer/testnet/tx/dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc",
+    "createdAt": "2026-12-20T12:13:56Z",
+    "createdAtSource": "Horizon testnet GET /transactions/dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc created_at (fetched 2026-12-20)"
   },
   "createTxs": {
     "main": {
