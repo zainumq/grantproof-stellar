@@ -1,0 +1,112 @@
+# GrantProof — Verifiable Grant Distribution on Stellar
+
+## Summary
+
+Small grant organizers — community scholarship funds, prize committees,
+local foundations, cooperatives, small CSR programs — still run
+disbursement from spreadsheets and transfer screenshots. Donors and auditors
+cannot tell whether the money reached the people on the original list,
+whether the list was quietly edited afterwards, or what happened to
+unclaimed funds.
+
+GrantProof gives a small organizer one program, one recipient list, and one
+public report — with every step provable on Stellar:
+
+1. **Commitment before disbursement.** The recipient list (pseudonymous ids,
+   allocations summing exactly to the program total, checked in stroops) is
+   hashed with SHA-256, and the hash is recorded on-chain as the memo hash
+   of a 1-stroop self-payment by the organizer — before any envelope is
+   created. Change one amount afterwards and verification fails; anyone can
+   recompute the hash from the published list.
+2. **Claimable envelopes.** Each grant becomes a native Stellar claimable
+   balance. The recipient can claim any time before the deadline; the
+   organizer can reclaim only after the deadline, via a
+   `NOT before-deadline` predicate. Unclaimed funds return, they never
+   vanish — and they cannot be taken back early.
+3. **Public accountability report.** Allocated / claimed / pending /
+   expired / returned on one public page, per-recipient status with
+   transaction hashes, live readback from Horizon, and a one-click CSV
+   export. The buckets always reconcile to the allocated total.
+
+## Live demo and repository
+
+- Live demo: https://grantproof-stellar.pages.dev
+- Repository: https://github.com/zainumq/grantproof-stellar
+- Demo video: 2:19, English narration and subtitles (attached at submission)
+
+## Proof it runs on Stellar testnet
+
+GrantProof uses native claimable balances — **there is no smart contract,
+so there is no contract ID; the proof is transaction hashes**.
+
+A full 1,000 XLM scholarship round ran on Stellar testnet (8 recipients):
+commitment memo-hash recorded at ledger 6349036
+(tx `dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc`,
+commitment `5b9084de08a3ab9c75e08e28285aed543ec63004b85108ee5f66c056c4b8ead4`)
+before the envelope transactions (ledgers 6349037/6349038). Three
+recipients claimed, one envelope expired, one was reclaimed after expiry,
+three remain pending until 2026-12-27. The public report reconciles
+1000 = 450 claimed + 400 pending + 100 expired + 50 returned.
+
+A separate Final Quality Gate proof round (fresh keypairs, 5 + 7 XLM,
+180-second deadline) verified four things end to end:
+
+1. **Recipient claim** — an unsigned claim XDR from the public demo
+   endpoint `POST /api/claim/xdr` was signed and submitted; 5 XLM claimed
+   at ledger 6352585
+   (tx `fda03da6f52aad7a9ae5ff9f921525d2ec8fcea55d36dec03b64a508cec7e3e1`),
+   balance 10000 → 10004.99999 XLM.
+2. **Early reclaim rejected, late reclaim works** — reclaim 175 seconds
+   before the deadline was rejected by the network
+   (`tx_failed` / `op_cannot_claim`, ledger 6352584,
+   tx `65ba400474fd662185c2dbf3e443686ffdbc15e0f3e4139a0328e405049a4e43`);
+   the same envelope was reclaimed successfully after the deadline
+   (ledger 6352621,
+   tx `c1fff4a016c2dfac1d6dd81341e6d8ccabcba6be6de72b3ee92473803ffde816`).
+3. **Tampering fails verification** — changing one amount makes
+   `POST /api/program/verify` return `matches: false`.
+4. **Report matches Horizon** — a read-only script cross-checks every
+   evidence transaction and the live report against Horizon testnet; all
+   checks pass (`node scripts/verify-horizon.mjs`).
+
+Automated tests: **24/24 passing** (`npm test`), including failure modes
+(Horizon down, invalid address, missing envelope, balance discrepancy).
+
+Full evidence: `testnet-evidence.md` and `docs/quality-gate-evidence.json`
+in the repository.
+
+## How to run
+
+```bash
+npm install
+npm test                          # 24/24
+node scripts/verify-horizon.mjs   # read-only report vs Horizon cross-check
+npm start                         # http://localhost:8787
+```
+
+Or just open the live demo — no install needed to verify the commitment,
+check a recipient envelope, build an unsigned claim XDR, and export the
+accountability CSV.
+
+## Honest limitations
+
+- **No external wallet integration yet.** The demo builds an unsigned claim
+  XDR; in Quality Gate 1 it was signed with the recipient demo keypair
+  acting in the wallet role, not by an external wallet app such as
+  Freighter. GrantProof never asks for or touches a secret key.
+- **Awaiting address ≠ escrowed.** A recipient without an address yet is
+  committed on the list, but no envelope exists and the funds still sit
+  with the organizer until an address is provided.
+- **Trustlines.** Native XLM needs no trustline; a non-native asset such as
+  USDC would require the recipient to hold a trustline before claiming.
+  The demo round is XLM-only, and the recipient account must exist on the
+  network to sign a claim.
+- **Scope.** Stellar testnet prototype, not audited, no real funds, demo
+  keypairs. No mainnet, no KYC, one program per round. Personal data never
+  goes on-chain; recipients appear under pseudonymous ids, while addresses
+  and amounts are public, as on any public ledger.
+
+## Built by
+
+Solo builder Zainu Mutaqin (KingKong AI), Jakarta, Indonesia —
+DoraHacks @kingkoung. Built for Stellar Hacks: Full Orbit.

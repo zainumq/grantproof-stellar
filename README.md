@@ -62,6 +62,12 @@ flowchart LR
   deadline; a balance missing from Horizon is flagged, never silently
   relabelled as claimed. If Horizon is unreachable the report falls back to
   the static evidence file and says so, with the check time.
+- **Wallet integration limit.** There is no external wallet integration yet
+  (no Freighter or similar). The demo builds an *unsigned* claim XDR via
+  `POST /api/claim/xdr`; in Final Quality Gate 1 that XDR was signed with
+  the recipient demo keypair acting in the wallet role, not by an external
+  wallet app. GrantProof never asks for or touches a secret key.
+  `/api/claim/check` lists envelopes of the published demo round only.
 - Stellar **testnet** prototype, **not audited**, no real funds, demo
   keypairs. No mainnet, no KYC, no multi-program support in this scope.
 
@@ -103,6 +109,56 @@ report cross-checked against every evidence transaction on Horizon
 1000 = 450 + 400 + 100 + 50). Details:
 [`testnet-evidence.md`](testnet-evidence.md#final-quality-gate-20-dec-2026-separate-proof-round)
 and [`docs/quality-gate-evidence.json`](docs/quality-gate-evidence.json).
+
+## Architecture
+
+- `src/program.js` — program/recipient model, CSV validation, canonical
+  allocation document, SHA-256 commitment, report buckets.
+- `src/claimable.js` — claimable-balance envelope plan (recipient
+  *before-deadline* predicate, organizer *NOT before-deadline* reclaim
+  predicate) and unsigned XDR construction via `@stellar/stellar-sdk`.
+- `src/live-report.js` — Horizon testnet readback mapped onto the evidence
+  report, with labelled static fallback and discrepancy flagging.
+- `src/server.js` + `public/index.html` — Node HTTP server and the public
+  report / verify / claim-check page. The live demo
+  (https://grantproof-stellar.pages.dev) serves the same logic from a
+  Cloudflare Pages worker generated from these modules.
+- `scripts/verify-horizon.mjs` — read-only cross-check of the public report
+  against every evidence transaction on Horizon testnet.
+- No database and no secret keys on the server: state is the published
+  recipient list, the on-chain commitment, claimable balances, and the
+  recorded evidence transactions.
+
+## On-chain evidence (no smart contract)
+
+GrantProof uses **native Stellar claimable balances — there is no smart
+contract and therefore no contract ID**. The on-chain proof is transaction
+hashes on Stellar testnet:
+
+| Step | Ledger | Tx |
+|---|---:|---|
+| Commitment memo-hash, before envelopes | 6349036 | `dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc` |
+| Create envelopes (accelerated batch) | 6349037 | `38c4fcffd6ad59e6e9d4449faf1b8f3a4a8a13dd562d37a43a5c2a20a40a7b4f` |
+| Create envelopes (main batch) | 6349038 | `640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb` |
+| Quality Gate: early reclaim **rejected** (`op_cannot_claim`) | 6352584 | `65ba400474fd662185c2dbf3e443686ffdbc15e0f3e4139a0328e405049a4e43` |
+| Quality Gate: recipient claim from unsigned demo XDR | 6352585 | `fda03da6f52aad7a9ae5ff9f921525d2ec8fcea55d36dec03b64a508cec7e3e1` |
+| Quality Gate: reclaim after deadline | 6352621 | `c1fff4a016c2dfac1d6dd81341e6d8ccabcba6be6de72b3ee92473803ffde816` |
+
+Full recipient table, claim/reclaim hashes and explorer links:
+[`testnet-evidence.md`](testnet-evidence.md) and
+[`docs/quality-gate-evidence.json`](docs/quality-gate-evidence.json).
+
+## Test results
+
+- `npm test` — **24/24 passing**: CSV/allocation validation, commitment
+  determinism and tamper evidence, envelope predicates, live-status mapping,
+  API endpoints, and failure modes (Horizon down, invalid address, missing
+  envelope, balance discrepancy).
+- Final Quality Gate — **4/4**: recipient claim from the public unsigned-XDR
+  endpoint; early reclaim rejected then post-deadline reclaim successful on
+  the same envelope; tampered list fails verification; public report
+  cross-checked against Horizon (`node scripts/verify-horizon.mjs`, all
+  checks pass, 1000 = 450 + 400 + 100 + 50).
 
 ## How to run
 
@@ -146,6 +202,6 @@ Built for Stellar Hacks: Full Orbit (submission deadline 30 Dec 2026,
 - [x] Horizon live report with labelled static fallback
 - [x] Public open-source repository — https://github.com/zainumq/grantproof-stellar
 - [x] Live demo URL a judge can open without installing — https://grantproof-stellar.pages.dev
-- [ ] Demo video (script ready, not yet rendered)
+- [x] Demo video rendered (2:19, English narration + subtitles) — `docs/grantproof-demo.mp4` in the submission package; final script in [`docs/demo-video-script.md`](docs/demo-video-script.md)
 
 MIT licensed — see [`LICENSE`](LICENSE).
