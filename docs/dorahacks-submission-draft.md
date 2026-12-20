@@ -89,23 +89,30 @@ Or just open the live demo — no install needed to verify the commitment,
 check a recipient envelope, build an unsigned claim XDR, and export the
 accountability CSV.
 
-## Honest limitations
+## Scope of this prototype
 
-- **No external wallet integration yet.** The demo builds an unsigned claim
-  XDR; in Quality Gate 1 it was signed with the recipient demo keypair
-  acting in the wallet role, not by an external wallet app such as
-  Freighter. GrantProof never asks for or touches a secret key.
-- **Awaiting address ≠ escrowed.** A recipient without an address yet is
-  committed on the list, but no envelope exists and the funds still sit
-  with the organizer until an address is provided.
-- **Trustlines.** Native XLM needs no trustline; a non-native asset such as
-  USDC would require the recipient to hold a trustline before claiming.
-  The demo round is XLM-only, and the recipient account must exist on the
-  network to sign a claim.
-- **Scope.** Stellar testnet prototype, not audited, no real funds, demo
-  keypairs. No mainnet, no KYC, one program per round. Personal data never
-  goes on-chain; recipients appear under pseudonymous ids, while addresses
-  and amounts are public, as on any public ledger.
+What is proven above runs end to end on Stellar testnet. The boundaries
+below are deliberate scope choices for this round, stated so judges do not
+have to guess:
+
+- **Signing stays with the recipient.** The demo builds an unsigned claim
+  XDR and never asks for or touches a secret key. In Quality Gate 1 that
+  XDR was signed with the recipient demo keypair acting in the wallet
+  role; wiring the same XDR into an external wallet app such as Freighter
+  is the natural next step, not part of this submission.
+- **Address first, envelope second.** A recipient without an address yet
+  is committed on the hashed list, and the envelope is created once an
+  address is provided — until then those funds stay with the organizer,
+  and the public report shows them as awaiting address, never as escrowed.
+- **XLM round, asset-ready design.** Native XLM needs no trustline, so the
+  demo round is XLM-only; a non-native asset such as USDC would require
+  the recipient to hold a trustline before claiming, and the recipient
+  account must exist on the network to sign.
+- **Testnet scope.** This is a testnet prototype with demo keypairs: no
+  real funds, not audited, no mainnet or KYC in this round, one program
+  per round. Personal data never goes on-chain; recipients appear under
+  pseudonymous ids, while addresses and amounts are public, as on any
+  public ledger.
 
 ## Built by
 
