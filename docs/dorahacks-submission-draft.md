@@ -32,7 +32,8 @@ public report — with every step provable on Stellar:
 
 - Live demo: https://grantproof-stellar.pages.dev
 - Repository: https://github.com/zainumq/grantproof-stellar
-- Demo video: 2:19, English narration and subtitles (attached at submission)
+- Repository mirror (same code, history and video): https://gitlab.com/agentquest1/grantproof-stellar
+- Demo video: 2:19, English narration and subtitles, also in the repository at `docs/grantproof-demo.mp4`
 
 ## Proof it runs on Stellar testnet
 
