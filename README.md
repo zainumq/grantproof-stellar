@@ -90,11 +90,26 @@ could be proven in one run. Full hashes, balance ids and explorer links:
 to commitment `5b9084de08a3ab9c75e08e28285aed543ec63004b85108ee5f66c056c4b8ead4`.
 Organizer (demo): `GDLOIJOAPVYEWQM2IBYLRSXSMK7ZDKAZ4CH3V37TMK3WXLJJTPPOKLF3`.
 
+**Final Quality Gate (20 Dec 2026)** — a separate small proof round (fresh
+keypairs, 5 + 7 XLM, 180-second deadline; the 1,000 XLM round above is
+unchanged) proving: (1) a recipient claim signed from the unsigned XDR of the
+public demo endpoint `POST /api/claim/xdr` (balance 10000 → 10004.99999 XLM,
+ledger 6352585); (2) an organizer reclaim 175 s before the deadline rejected
+by the network (`tx_failed` / `op_cannot_claim`, ledger 6352584), then the
+same envelope reclaimed successfully after the deadline (ledger 6352621);
+(3) tampered amounts fail commitment verification (tests); (4) the public
+report cross-checked against every evidence transaction on Horizon
+(`node scripts/verify-horizon.mjs`, read-only, all checks pass,
+1000 = 450 + 400 + 100 + 50). Details:
+[`testnet-evidence.md`](testnet-evidence.md#final-quality-gate-20-dec-2026-separate-proof-round)
+and [`docs/quality-gate-evidence.json`](docs/quality-gate-evidence.json).
+
 ## How to run
 
 ```bash
 npm install       # @stellar/stellar-sdk (unsigned XDR + testnet evidence scripts)
 npm test          # validation, commitment, live-status mapping, API + failure modes (mocked Horizon)
+node scripts/verify-horizon.mjs  # read-only: live report vs every evidence tx on Horizon testnet
 npm start         # http://localhost:8787 — public report, verify, claim check, dry-run
 ```
 
@@ -129,8 +144,8 @@ Built for Stellar Hacks: Full Orbit (submission deadline 30 Dec 2026,
 - [x] README with run instructions, honest limits, example CSVs
 - [x] One-click commitment verification + recipient envelope check
 - [x] Horizon live report with labelled static fallback
-- [ ] Public open-source repository (prepared locally, not yet published)
-- [ ] Live demo URL a judge can open without installing
+- [x] Public open-source repository — https://github.com/zainumq/grantproof-stellar
+- [x] Live demo URL a judge can open without installing — https://grantproof-stellar.pages.dev
 - [ ] Demo video (script ready, not yet rendered)
 
 MIT licensed — see [`LICENSE`](LICENSE).

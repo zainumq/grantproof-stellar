@@ -1,0 +1,67 @@
+{
+  "network": "stellar-testnet",
+  "round": "final-quality-gate",
+  "amounts": {
+    "claim": "5",
+    "reclaim": "7"
+  },
+  "organizer": "GAGCVC3MBHKGENULNOKWB5T3AUKCJX5HJ73EEHPZE7SWWSIIBJ6YVUY3",
+  "recipientClaim": "GCJAVEZQDLEMI6VOMPR2F3CVQ35YHOBIRSULU3NQMYOW64D25LKJA22X",
+  "recipientReclaim": "GBZETRNJ25UAHD22RRPAIGBJTC4A7LZRIW5WEYVQN27SNQH45UKCO437",
+  "deadlineUnix": 1797786746,
+  "deadlineIso": "2026-12-20T17:12:26.000Z",
+  "createTx": {
+    "hash": "b66cdf72b16e6213bffcfb58557d1ade4f0bacd3183fbb1648e3c7dcf47602fc",
+    "ledger": 6352583,
+    "successful": true,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/b66cdf72b16e6213bffcfb58557d1ade4f0bacd3183fbb1648e3c7dcf47602fc"
+  },
+  "claimBalanceId": "000000002a6acd07b714dac1226f519d4fb378c0212595587c771c5a8d32251c17376781",
+  "reclaimBalanceId": "0000000027a5c819ddc90e9bf5bf4b2eeb18eddd597fa354277bab690aaf3cfaa4ec09a6",
+  "earlyReclaim": {
+    "attemptedSecondsBeforeDeadline": 175,
+    "hash": "65ba400474fd662185c2dbf3e443686ffdbc15e0f3e4139a0328e405049a4e43",
+    "httpStatus": 400,
+    "successful": false,
+    "ledger": 6352584,
+    "createdAt": "2026-12-20T17:09:36Z",
+    "resultCodes": {
+      "transaction": "tx_failed",
+      "operations": [
+        "op_cannot_claim"
+      ]
+    },
+    "envelopeStillExistsAfter": true,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/65ba400474fd662185c2dbf3e443686ffdbc15e0f3e4139a0328e405049a4e43"
+  },
+  "recipientClaimProof": {
+    "xdrSource": "POST https://grantproof-stellar.pages.dev/api/claim/xdr",
+    "xdrUnsignedFromEndpoint": true,
+    "amount": "5",
+    "balanceBefore": "10000.0000000",
+    "balanceAfter": "10004.9999900",
+    "feeCharged": "100",
+    "claimTx": {
+      "hash": "fda03da6f52aad7a9ae5ff9f921525d2ec8fcea55d36dec03b64a508cec7e3e1",
+      "ledger": 6352585,
+      "successful": true,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/fda03da6f52aad7a9ae5ff9f921525d2ec8fcea55d36dec03b64a508cec7e3e1"
+    },
+    "envelopeExistsAfter": false
+  },
+  "lateReclaim": {
+    "amount": "7",
+    "organizerBalanceBefore": "9987.9999700",
+    "organizerBalanceAfter": "9994.9999600",
+    "feeCharged": "100",
+    "reclaimTx": {
+      "hash": "c1fff4a016c2dfac1d6dd81341e6d8ccabcba6be6de72b3ee92473803ffde816",
+      "ledger": 6352621,
+      "successful": true,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c1fff4a016c2dfac1d6dd81341e6d8ccabcba6be6de72b3ee92473803ffde816"
+    },
+    "envelopeExistsAfter": false
+  },
+  "completedAt": "2026-12-20T17:12:41.230Z",
+  "note": "Separate Final Quality Gate proof round on Stellar testnet with fresh demo keypairs. Does not change the published 1,000 XLM evidence round. Gate 1 XDR came from the public demo endpoint; signing used the recipient demo keypair in the recipient-wallet role (no external wallet app)."
+}

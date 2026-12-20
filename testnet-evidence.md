@@ -46,3 +46,32 @@ Commitment method: memo hash (SHA-256 of the canonical allocation document) on a
 before either create-envelope transaction — so the recipient list cannot be
 quietly rewritten after disbursement. Anyone can recompute the hash from the
 published list via `POST /api/program/verify`.
+
+## Final Quality Gate (20 Dec 2026, separate proof round)
+
+A separate small round with fresh demo keypairs (5 + 7 XLM testnet, 180-second
+deadline) proving the four audit gates. It does not change the 1,000 XLM round
+above. Machine-readable copy: `docs/quality-gate-evidence.json`; reproducible
+via `scripts/quality-gate-round.mjs` (secrets stay outside the repo).
+
+- Organizer: `GAGCVC3MBHKGENULNOKWB5T3AUKCJX5HJ73EEHPZE7SWWSIIBJ6YVUY3`
+- Claim recipient: `GCJAVEZQDLEMI6VOMPR2F3CVQ35YHOBIRSULU3NQMYOW64D25LKJA22X`
+- Reclaim recipient: `GBZETRNJ25UAHD22RRPAIGBJTC4A7LZRIW5WEYVQN27SNQH45UKCO437`
+- Deadline: 2026-12-20T17:12:26Z
+- Create both envelopes: ledger 6352583, tx
+  [`b66cdf72b16e6213…`](https://stellar.expert/explorer/testnet/tx/b66cdf72b16e6213bffcfb58557d1ade4f0bacd3183fbb1648e3c7dcf47602fc)
+
+| Gate | Proof | Result |
+|---|---|---|
+| 1. Recipient claims via wallet path | Unsigned XDR from public `POST https://grantproof-stellar.pages.dev/api/claim/xdr`, signed with the recipient keypair (recipient-wallet role), submitted to Horizon. Claim tx ledger 6352585, [`fda03da6f52aad7a…`](https://stellar.expert/explorer/testnet/tx/fda03da6f52aad7a9ae5ff9f921525d2ec8fcea55d36dec03b64a508cec7e3e1) | Successful; recipient balance 10000.0000000 → 10004.9999900 XLM (5 XLM envelope − 100-stroop fee); envelope gone from Horizon |
+| 2a. Organizer cannot reclaim before deadline | Reclaim attempt 175 s before deadline, tx [`65ba400474fd6621…`](https://stellar.expert/explorer/testnet/tx/65ba400474fd662185c2dbf3e443686ffdbc15e0f3e4139a0328e405049a4e43), ledger 6352584 | **Rejected by the network**: `successful: false`, result codes `tx_failed` / `op_cannot_claim`; envelope still existed afterwards |
+| 2b. Organizer can reclaim after deadline | Same envelope reclaimed after deadline, tx ledger 6352621, [`c1fff4a016c2dfac…`](https://stellar.expert/explorer/testnet/tx/c1fff4a016c2dfac1d6dd81341e6d8ccabcba6be6de72b3ee92473803ffde816) | Successful; organizer balance 9987.9999700 → 9994.9999600 XLM (7 XLM envelope − fee); envelope gone from Horizon |
+| 3. Tampered list/amount fails verification | `npm test` — tamper test changes amounts, `verifyCommitment` returns `false`; API verify reports `matches: false` | Pass (24/24 tests) |
+| 4. Public report matches Horizon | `node scripts/verify-horizon.mjs` (read-only): every evidence tx fetched from Horizon (commitment memo hash + source + ledger order, create ops per recipient, claim/reclaim ops + sources), organizer claimable balances vs report `existsOnHorizon`, statuses and reconciliation 1000 = 450 + 400 + 100 + 50 vs live report | All checks pass |
+
+Honest boundary for Gate 1: the unsigned XDR came from the exact public demo
+endpoint a recipient uses, and it was signed with the recipient demo keypair
+in the recipient-wallet role — no external wallet app (e.g. Freighter) was
+involved, and the demo `/api/claim/check` view only lists envelopes of the
+published round's organizer, so this proof round's envelope was claimed by
+balance id rather than discovered through that view.
