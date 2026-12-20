@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrantProof — Verifiable Grant Distribution on Stellar</title>
+<style>
+  :root{--ink:#0c1a2b;--mut:#5b6b7d;--line:#e3eaf2;--acc:#0b7a55;--acc2:#0a5cff;--bg:#f7fafc;--card:#fff}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#06281e,#0b3b5e);color:#fff;padding:44px 20px 36px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header h1{margin:0;font-size:40px;letter-spacing:-.02em} header p{max-width:680px;color:#cfe3d8;line-height:1.55}
+  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:4px 10px;border-radius:999px;font-size:12px;margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:-26px auto 22px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 6px 20px rgba(12,26,43,.06)}
+  .stat b{font-size:26px;display:block} .stat span{color:var(--mut);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  h2{margin:0 0 6px;font-size:19px} .sub{color:var(--mut);font-size:14px;line-height:1.5}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px} th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600} .pill{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .claimed{background:#e2f4ec;color:#0b7a55}.pending{background:#e8efff;color:#0a5cff}
+  .expired{background:#fdf0e0;color:#a35a00}.returned{background:#eef1f5;color:#5b6b7d}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
+  .hash{background:#0c1a2b;color:#9fe8c7;border-radius:10px;padding:13px 15px}
+  textarea,input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+  button.secondary{background:var(--acc2)}
+  a.btn{display:inline-block;background:var(--acc2);color:#fff;text-decoration:none;border-radius:9px;padding:11px 18px;font-weight:600}
+  pre{background:#0c1a2b;color:#d7e6f5;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;max-height:340px;white-space:pre-wrap;word-break:break-all}
+  .result{border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.55;margin-top:12px;display:none}
+  .result.ok{display:block;background:#e2f4ec;color:#075c40}
+  .result.bad{display:block;background:#fdecec;color:#8c1d1d}
+  .result.info{display:block;background:#e8efff;color:#123a7a}
+  footer{color:var(--mut);font-size:13px;padding:8px 0 40px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="badge">Stellar Hacks: Full Orbit · testnet prototype</span>
+  <h1>GrantProof</h1>
+  <p>Verifiable grant distribution for small organizers. The recipient list is
+  hash-committed <em>before</em> any funds move, every grant sits in a claimable
+  envelope on Stellar, unclaimed funds return after the deadline — and the whole
+  round reconciles on one public page.</p>
+</div></header>
+
+<div class="wrap">
+  <section class="stats" id="stats"></section>
+
+  <section class="card">
+    <h2 id="progName">Public report</h2>
+    <p class="sub" id="progMeta"></p>
+    <p class="sub" id="dataSource">Loading report…</p>
+    <div class="tablewrap"><table><thead><tr><th>Recipient</th><th>Amount</th><th>Status</th><th>Allocation tx</th><th>Claim tx</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+    <p style="margin-top:16px">
+      <a class="btn" href="/api/report.csv">Export accountability CSV</a>
+      <button class="secondary" id="refreshLive" type="button">Refresh from Horizon</button>
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Allocation commitment — verify it yourself</h2>
+    <p class="sub">SHA-256 over the canonical recipient list, recorded on-chain as the memo hash
+    of a 1-stroop self-payment by the organizer, before the envelope transactions.
+    Change one amount or one recipient and this hash changes. The list below is the
+    published demo list (<code>examples/demo-recipients.csv</code>) — press verify, then
+    try swapping two amounts and verify again to see it fail.</p>
+    <div class="hash"><code id="hash">…</code></div>
+    <p class="sub" id="commitTx"></p>
+    <textarea id="publishedCsv" rows="9" aria-label="Published recipient list CSV"></textarea>
+    <p><button id="verifyBtn" type="button">Verify published list against commitment</button></p>
+    <div class="result" id="verifyResult" role="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>Recipient: check your envelope</h2>
+    <p class="sub">Read-only. Paste a Stellar testnet address to see GrantProof envelopes
+    waiting for it on Horizon. You can also build an <em>unsigned</em> claim transaction
+    (XDR) to sign in your own wallet — this page never asks for a secret key.
+    Note: native XLM needs no trustline; a non-native asset such as USDC would need
+    the recipient to hold a trustline before claiming.</p>
+    <div class="grid">
+      <label>Stellar testnet address<input id="claimAddress" placeholder="G…"></label>
+      <p style="align-self:end;margin:0"><button id="claimCheckBtn" type="button">Check envelopes</button></p>
+    </div>
+    <div class="result" id="claimResult" role="status"></div>
+    <div id="claimEnvelopes"></div>
+    <textarea id="claimXdr" rows="4" readonly placeholder="Unsigned claim XDR will appear here" style="margin-top:12px"></textarea>
+  </section>
+
+  <section class="card">
+    <h2>Try it: validate your own round</h2>
+    <p class="sub">Dry-run only — nothing is signed or submitted. Allocations must sum exactly to the program total.
+    Recipients without an address are <code>awaiting_address</code>: their allocation is locked by the
+    commitment hash, but funds are <strong>not escrowed on-chain</strong> until an address exists and the envelope is created.</p>
+    <div class="grid">
+      <label>Program name<input id="pName" value="Village Library Grants"></label>
+      <label>Total (XLM)<input id="pTotal" value="300"></label>
+      <label>Claim deadline<input id="pDeadline" value="2027-01-31T23:59:59Z"></label>
+      <label>Conditions<input id="pCond" value="Verified by community coordinator"></label>
+    </div>
+    <p class="sub">Recipients CSV — <code>id,address,amount</code> (address optional; see awaiting-address note above)</p>
+    <textarea id="csv" rows="4">id,address,amount
+reader-001,,100
+reader-002,,200</textarea>
+    <p><button id="go" type="button">Validate + commitment hash</button></p>
+    <div class="result" id="validateResult" role="status"></div>
+    <details><summary class="sub">Technical detail (JSON)</summary><pre id="out">Result appears here.</pre></details>
+  </section>
+
+  <footer>Honest limits: Stellar testnet prototype, not audited, demo keypairs and testnet XLM only — no real funds.
+  Recipient ids are pseudonymous; personal data never goes on-chain, but addresses and amounts are public.
+  Built for Stellar Hacks: Full Orbit.</footer>
+</div>
+
+<script>
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const txLink = (h) => h ? `<a href="https://stellar.expert/explorer/testnet/tx/${h}" target="_blank" rel="noopener"><code>${h.slice(0,12)}…</code></a>` : '—';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let demo = null;
+
+function showResult(id, kind, html) {
+  const el = document.getElementById(id);
+  el.className = 'result ' + kind;
+  el.innerHTML = html;
+}
+
+function renderReport(d) {
+  demo = d;
+  const rep = d.report, asset = d.program.asset;
+  document.getElementById('stats').innerHTML = [
+    ['Allocated', rep.allocated], ['Claimed', rep.claimed], ['Pending', rep.pending],
+    ['Expired', rep.expired], ['Returned', rep.returned],
+  ].map(([k, v]) => `<div class="stat"><b>${fmt(v)} ${esc(asset)}</b><span>${k}</span></div>`).join('');
+  document.getElementById('progName').textContent = d.program.name;
+  document.getElementById('progMeta').textContent =
+    `Conditions: ${d.program.conditions} · Claim deadline: ${d.program.claimDeadline.slice(0,10)} · ${d.note}`;
+  const sourceLabel = {
+    'horizon-testnet': 'Live from Horizon testnet',
+    'static-evidence-fallback': 'Static evidence fallback (Horizon unreachable)',
+    'static-evidence': 'Static evidence file',
+  }[d.dataSource] ?? d.dataSource;
+  document.getElementById('dataSource').textContent =
+    `Data source: ${sourceLabel} · checked ${d.checkedAt ?? '—'}` +
+    (d.horizonError ? ` · Horizon error: ${d.horizonError}` : '');
+  document.getElementById('hash').textContent = d.commitmentSha256;
+  const ct = d.evidence.commitmentTx;
+  document.getElementById('commitTx').innerHTML =
+    `Recorded on Stellar testnet before disbursement — ledger ${ct.ledger}, tx ` +
+    `<a href="${ct.explorer}" target="_blank" rel="noopener"><code>${ct.hash.slice(0,16)}…</code></a>`;
+  document.getElementById('rows').innerHTML = rep.rows.map(r => `<tr>
+    <td><code>${esc(r.id)}</code></td><td>${fmt(r.amount)} ${esc(asset)}</td>
+    <td><span class="pill ${esc(r.status)}">${esc(r.status)}</span>${r.horizonDiscrepancy ? ' <span class="sub">(not found on Horizon)</span>' : ''}</td>
+    <td>${txLink(r.txHash)}</td><td>${txLink(r.claimTxHash)}</td></tr>`).join('');
+  if (!document.getElementById('publishedCsv').value) {
+    document.getElementById('publishedCsv').value =
+      'id,address,amount\n' + rep.rows.map(r => `${r.id},${r.address ?? ''},${r.amount}`).join('\n') + '\n';
+  }
+}
+
+async function loadLive() {
+  try {
+    const res = await fetch('/api/report/live');
+    renderReport(await res.json());
+  } catch {
+    const res = await fetch('/api/program');
+    renderReport(await res.json());
+  }
+}
+loadLive();
+document.getElementById('refreshLive').onclick = loadLive;
+
+document.getElementById('verifyBtn').onclick = async () => {
+  if (!demo) return;
+  const res = await fetch('/api/program/verify', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      program: demo.program,
+      csv: document.getElementById('publishedCsv').value,
+      expectedHash: demo.commitmentSha256,
+    }),
+  });
+  const d = await res.json();
+  if (!res.ok) {
+    showResult('verifyResult', 'bad', `❌ Could not verify: ${esc(d.error)}`);
+  } else if (d.matches) {
+    showResult('verifyResult', 'ok',
+      `✅ Match — this list recomputes to the on-chain commitment.<br><code>${esc(d.computedHash)}</code>`);
+  } else {
+    showResult('verifyResult', 'bad',
+      `❌ No match — the list was changed after commitment.<br>Computed: <code>${esc(d.computedHash)}</code><br>Committed: <code>${esc(d.expectedHash)}</code>`);
+  }
+};
+
+document.getElementById('claimCheckBtn').onclick = async () => {
+  const address = document.getElementById('claimAddress').value.trim();
+  const box = document.getElementById('claimEnvelopes');
+  box.innerHTML = '';
+  document.getElementById('claimXdr').value = '';
+  const res = await fetch('/api/claim/check?address=' + encodeURIComponent(address));
+  const d = await res.json();
+  if (!res.ok) {
+    showResult('claimResult', 'bad', `❌ ${esc(d.error)}`);
+    return;
+  }
+  if (!d.envelopes.length) {
+    showResult('claimResult', 'info',
+      `No GrantProof envelopes found for this address on Horizon testnet (checked ${esc(d.checkedAt)}). ${esc(d.note)}`);
+    return;
+  }
+  showResult('claimResult', 'ok',
+    `Found ${d.envelopes.length} GrantProof envelope(s) on Horizon testnet (checked ${esc(d.checkedAt)}).`);
+  box.innerHTML = d.envelopes.map((e) => `
+    <p class="sub"><strong>${esc(e.recipientId ?? 'envelope')}</strong> — ${fmt(e.amount)} ${esc(e.asset)}
+    · deadline ${esc(e.claimDeadline ?? 'unknown')} · ${e.claimableNow ? 'claimable now' : 'claim window closed'}
+    <br><code>${esc(e.balanceId)}</code>
+    ${e.claimableNow ? `<br><button type="button" data-balance="${esc(e.balanceId)}">Build unsigned claim XDR</button>` : ''}</p>`).join('');
+  box.querySelectorAll('button[data-balance]').forEach((btn) => {
+    btn.onclick = async () => {
+      const r = await fetch('/api/claim/xdr', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ address, balanceId: btn.dataset.balance }),
+      });
+      const x = await r.json();
+      if (!r.ok) {
+        showResult('claimResult', 'bad', `❌ ${esc(x.error)}`);
+        return;
+      }
+      document.getElementById('claimXdr').value = x.xdr;
+      showResult('claimResult', 'info', `Unsigned XDR ready below. ${esc(x.warning)}`);
+    };
+  });
+};
+
+document.getElementById('go').onclick = async () => {
+  const program = {
+    name: document.getElementById('pName').value,
+    total: document.getElementById('pTotal').value, asset: 'XLM',
+    claimDeadline: document.getElementById('pDeadline').value,
+    conditions: document.getElementById('pCond').value,
+  };
+  const res = await fetch('/api/program/validate', {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ program, csv: document.getElementById('csv').value }),
+  });
+  const d = await res.json();
+  document.getElementById('out').textContent = JSON.stringify(d, null, 2);
+  if (!res.ok) {
+    showResult('validateResult', 'bad', `❌ ${esc(d.error)}`);
+    return;
+  }
+  const awaiting = d.plan.envelopes.filter(e => e.status === 'awaiting_address').length;
+  showResult('validateResult', 'ok',
+    `✅ Valid round: ${d.recipients.length} recipient(s), allocations sum exactly to ${esc(program.total)} XLM.` +
+    (awaiting ? ` ${awaiting} recipient(s) are awaiting an address — not escrowed until their envelope is created.` : '') +
+    `<br>Commitment hash: <code>${esc(d.commitmentSha256)}</code><br>${esc(d.note)}`);
+};
+</script>
+</body>
+</html>

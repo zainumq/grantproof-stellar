@@ -1,0 +1,47 @@
+# GrantProof — Stellar testnet evidence (20 Dec 2026)
+
+Network: **Stellar testnet only**. Demo keypairs, friendbot-funded testnet XLM,
+no real funds, not audited. Machine-readable copy: `src/testnet-evidence.json`
+(the public report reads it directly).
+
+- Program: Community Scholarship Fund — December 2026 Round — 1000 XLM, 8 recipients
+- Organizer: `GDLOIJOAPVYEWQM2IBYLRSXSMK7ZDKAZ4CH3V37TMK3WXLJJTPPOKLF3`
+- Commitment SHA-256: `5b9084de08a3ab9c75e08e28285aed543ec63004b85108ee5f66c056c4b8ead4`
+- Main claim deadline: 2026-12-27T12:12:40.000Z
+- Accelerated expiry deadline (student-006/007 only): 2026-12-20T12:15:10.000Z
+
+## Transactions (all verified successful on Horizon testnet)
+
+| Step | Ledger | Tx | Explorer |
+|---|---:|---|---|
+| Commitment memo-hash (before funds move) | 6349036 | `dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc) |
+| Create envelopes — accelerated expiry batch | 6349037 | `38c4fcffd6ad59e6e9d4449faf1b8f3a4a8a13dd562d37a43a5c2a20a40a7b4f` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/38c4fcffd6ad59e6e9d4449faf1b8f3a4a8a13dd562d37a43a5c2a20a40a7b4f) |
+| Create envelopes — main batch | 6349038 | `640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb) |
+
+| Claim by student-001 | 6349065 | `249863d57d6b01847b56bb68dd5adb9366e9ac45f24985c5cbbe93e07cbbe608` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/249863d57d6b01847b56bb68dd5adb9366e9ac45f24985c5cbbe93e07cbbe608) |
+| Claim by student-002 | 6349066 | `b19c654dd585929bbc89d286c92581e1a2c10111c424fbcae0c42f84269a147a` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/b19c654dd585929bbc89d286c92581e1a2c10111c424fbcae0c42f84269a147a) |
+| Organizer reclaim after expiry | 6349068 | `f9d8807ab74aff6ef00fa685699226ad4d445268c85be782b7aa61d64b2152d1` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/f9d8807ab74aff6ef00fa685699226ad4d445268c85be782b7aa61d64b2152d1) |
+| Claim by student-008 | 6349067 | `afe65bf879efcca89ba31c5a4bdd32e1826b5f7a34123efd5494a522020b8f2c` | [stellar.expert](https://stellar.expert/explorer/testnet/tx/afe65bf879efcca89ba31c5a4bdd32e1826b5f7a34123efd5494a522020b8f2c) |
+
+## Recipients
+
+| ID | Address | Amount (XLM) | Status | Claimable balance ID |
+|---|---|---:|---|---|
+
+| student-001 | `GBNXN2BXJKCYIYCAQCCWOPBRSWOKCGVRCKTYJXZ6M7VOPGZMEFWRLGX6` | 200 | claimed | `000000009ada052bf0f96b4d3e37bc168396f7a352463902b9a5fa6df0ff1a876daf3179` |
+| student-002 | `GAMRZOKAUI5W7HQ4UUBVRNABG3YS6H3N6TMISYDHPPPQVSZJHN2ODLGN` | 200 | claimed | `000000007c87e2fc5468435ea58b1041f7fbd01268394336bc6ed91dc5dcf9d548845e6e` |
+| student-003 | `GDGEBQZZVHVUU3FQBRHF4NOOBP223LVJG6IX3SO5PU5PWACFITXLDKD2` | 150 | pending | `000000008c1130885d0c0af719a60fb27cab6e14c3c6d92d2f368c8705602008707b036e` |
+| student-004 | `GBUJQ5DO26TLZRK777ELAXRRNA4YRAX3DVTVXDDGSSOLIGALWM3XQF4A` | 150 | pending | `00000000a11ca7ad3bfcf72b29a69486bf6970dd4fda46cda913ea1c2024a700396c3f55` |
+| student-005 | `GA24TIWGVWX4SOR2M7W7YLEGQQ5U5IOXZ2EEGWMNHQFGRK2D3CJKGQTH` | 100 | pending | `0000000065f6fccf73e3e70a75bfc74cbecdc4c618ec627420f5c3eb7bed9f73ad3a429f` |
+| student-006 | `GBSMRK7E77U6LNSYVKM3W2PPWSPMSOHDSRM5JXSD2QN3K3BU3X637Q5T` | 100 | expired | `00000000128e81c0daff64dbcd52aeb19c6a940d356452d9149dba8951f5011dbba74753` |
+| student-007 | `GBLIHNKRMT6WTHTXQAFNYLPH4AU3RDMXJXIVE6MATT23OOPIDVM4NR2X` | 50 | returned | `0000000079c59020ff658ee65ba8b28c4d44efa0c87d51f3f154dc6661b4f7fb3444e01c` |
+| student-008 | `GDXA6YGSQ47E3MWRMO2QKW7FO6TLHCDPDE6OK7MUBUQIBU7LULMXX3MQ` | 50 | claimed | `000000001bbc67cc29c122f65246bce0025343653d639bd27f6fc54f7fcaf04de6009d67` |
+
+Report reconciliation: allocated 1000 = claimed 450 + pending 400 + expired 100 + returned 50.
+
+Note: student-006/007 envelopes used an accelerated 150-second deadline so expiry + reclaim could be proven in one run; all other envelopes use the program deadline. Demo keypairs, testnet XLM only, not audited.
+Commitment method: memo hash (SHA-256 of the canonical allocation document) on a
+1-stroop self-payment by the organizer, recorded in ledger 6349036 —
+before either create-envelope transaction — so the recipient list cannot be
+quietly rewritten after disbursement. Anyone can recompute the hash from the
+published list via `POST /api/program/verify`.

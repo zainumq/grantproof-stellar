@@ -1,0 +1,114 @@
+{
+  "network": "stellar-testnet",
+  "generatedAt": "2026-12-20T12:16:36.789Z",
+  "program": {
+    "name": "Community Scholarship Fund \u2014 December 2026 Round",
+    "total": "1000",
+    "asset": "XLM",
+    "conditions": "Enrolled student, verified by community coordinator; one grant per student.",
+    "claimDeadline": "2026-12-27T12:12:40.000Z"
+  },
+  "organizer": "GDLOIJOAPVYEWQM2IBYLRSXSMK7ZDKAZ4CH3V37TMK3WXLJJTPPOKLF3",
+  "commitmentSha256": "5b9084de08a3ab9c75e08e28285aed543ec63004b85108ee5f66c056c4b8ead4",
+  "commitmentTx": {
+    "hash": "dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc",
+    "ledger": 6349036,
+    "successful": true,
+    "explorer": "https://stellar.expert/explorer/testnet/tx/dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc"
+  },
+  "createTxs": {
+    "main": {
+      "hash": "640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb",
+      "ledger": 6349038,
+      "successful": true,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb"
+    },
+    "acceleratedExpiry": {
+      "hash": "38c4fcffd6ad59e6e9d4449faf1b8f3a4a8a13dd562d37a43a5c2a20a40a7b4f",
+      "ledger": 6349037,
+      "successful": true,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/38c4fcffd6ad59e6e9d4449faf1b8f3a4a8a13dd562d37a43a5c2a20a40a7b4f"
+    }
+  },
+  "mainDeadline": "2026-12-27T12:12:40.000Z",
+  "acceleratedExpiryDeadline": "2026-12-20T12:15:10.000Z",
+  "note": "student-006/007 envelopes used an accelerated 150-second deadline so expiry + reclaim could be proven in one run; all other envelopes use the program deadline. Demo keypairs, testnet XLM only, not audited.",
+  "recipients": [
+    {
+      "id": "student-001",
+      "address": "GBNXN2BXJKCYIYCAQCCWOPBRSWOKCGVRCKTYJXZ6M7VOPGZMEFWRLGX6",
+      "amount": "200",
+      "status": "claimed",
+      "balanceId": "000000009ada052bf0f96b4d3e37bc168396f7a352463902b9a5fa6df0ff1a876daf3179",
+      "allocationTx": "640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb",
+      "claimTx": "249863d57d6b01847b56bb68dd5adb9366e9ac45f24985c5cbbe93e07cbbe608",
+      "claimLedger": 6349065
+    },
+    {
+      "id": "student-002",
+      "address": "GAMRZOKAUI5W7HQ4UUBVRNABG3YS6H3N6TMISYDHPPPQVSZJHN2ODLGN",
+      "amount": "200",
+      "status": "claimed",
+      "balanceId": "000000007c87e2fc5468435ea58b1041f7fbd01268394336bc6ed91dc5dcf9d548845e6e",
+      "allocationTx": "640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb",
+      "claimTx": "b19c654dd585929bbc89d286c92581e1a2c10111c424fbcae0c42f84269a147a",
+      "claimLedger": 6349066
+    },
+    {
+      "id": "student-003",
+      "address": "GDGEBQZZVHVUU3FQBRHF4NOOBP223LVJG6IX3SO5PU5PWACFITXLDKD2",
+      "amount": "150",
+      "status": "pending",
+      "balanceId": "000000008c1130885d0c0af719a60fb27cab6e14c3c6d92d2f368c8705602008707b036e",
+      "allocationTx": "640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb",
+      "claimTx": null
+    },
+    {
+      "id": "student-004",
+      "address": "GBUJQ5DO26TLZRK777ELAXRRNA4YRAX3DVTVXDDGSSOLIGALWM3XQF4A",
+      "amount": "150",
+      "status": "pending",
+      "balanceId": "00000000a11ca7ad3bfcf72b29a69486bf6970dd4fda46cda913ea1c2024a700396c3f55",
+      "allocationTx": "640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb",
+      "claimTx": null
+    },
+    {
+      "id": "student-005",
+      "address": "GA24TIWGVWX4SOR2M7W7YLEGQQ5U5IOXZ2EEGWMNHQFGRK2D3CJKGQTH",
+      "amount": "100",
+      "status": "pending",
+      "balanceId": "0000000065f6fccf73e3e70a75bfc74cbecdc4c618ec627420f5c3eb7bed9f73ad3a429f",
+      "allocationTx": "640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb",
+      "claimTx": null
+    },
+    {
+      "id": "student-006",
+      "address": "GBSMRK7E77U6LNSYVKM3W2PPWSPMSOHDSRM5JXSD2QN3K3BU3X637Q5T",
+      "amount": "100",
+      "status": "expired",
+      "balanceId": "00000000128e81c0daff64dbcd52aeb19c6a940d356452d9149dba8951f5011dbba74753",
+      "allocationTx": "38c4fcffd6ad59e6e9d4449faf1b8f3a4a8a13dd562d37a43a5c2a20a40a7b4f",
+      "claimTx": null
+    },
+    {
+      "id": "student-007",
+      "address": "GBLIHNKRMT6WTHTXQAFNYLPH4AU3RDMXJXIVE6MATT23OOPIDVM4NR2X",
+      "amount": "50",
+      "status": "returned",
+      "balanceId": "0000000079c59020ff658ee65ba8b28c4d44efa0c87d51f3f154dc6661b4f7fb3444e01c",
+      "allocationTx": "38c4fcffd6ad59e6e9d4449faf1b8f3a4a8a13dd562d37a43a5c2a20a40a7b4f",
+      "claimTx": "f9d8807ab74aff6ef00fa685699226ad4d445268c85be782b7aa61d64b2152d1",
+      "claimLedger": 6349068
+    },
+    {
+      "id": "student-008",
+      "address": "GDXA6YGSQ47E3MWRMO2QKW7FO6TLHCDPDE6OK7MUBUQIBU7LULMXX3MQ",
+      "amount": "50",
+      "status": "claimed",
+      "balanceId": "000000001bbc67cc29c122f65246bce0025343653d639bd27f6fc54f7fcaf04de6009d67",
+      "allocationTx": "640021e99418f166084dc456f89e85bc05099b214c0d2b7cf38beb85cc89afcb",
+      "claimTx": "afe65bf879efcca89ba31c5a4bdd32e1826b5f7a34123efd5494a522020b8f2c",
+      "claimLedger": 6349067
+    }
+  ]
+}

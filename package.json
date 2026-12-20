@@ -1,0 +1,17 @@
+{
+  "name": "grantproof-stellar",
+  "version": "0.3.0",
+  "description": "Verifiable grant distribution on Stellar: hash-committed allocations, claimable-balance envelopes, public accountability report.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.3.0"
+  }
+}
