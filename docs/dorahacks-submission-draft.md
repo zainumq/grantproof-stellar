@@ -44,10 +44,7 @@ A full 1,000 XLM scholarship round ran on Stellar testnet (8 recipients):
 commitment memo-hash recorded at ledger 6349036
 (tx `dfc6fc4952f0ac198af1365b340d85ff6562b828bbbcf37f32fc868919e36bdc`,
 commitment `5b9084de08a3ab9c75e08e28285aed543ec63004b85108ee5f66c056c4b8ead4`)
-before the envelope transactions (ledgers 6349037/6349038). Three
-recipients claimed, one envelope expired, one was reclaimed after expiry,
-three remain pending until 2026-12-27. The public report reconciles
-1000 = 450 claimed + 400 pending + 100 expired + 50 returned.
+before the envelope transactions (ledgers 6349037/6349038). Three recipients claimed, four envelopes expired unclaimed, and one was reclaimed after expiry; no envelopes remain pending. As of 27 Dec 2026, after the 2026-12-27T12:12:40Z claim deadline, the public report reconciles 1000 = 450 claimed + 0 pending + 500 expired + 50 returned, verified against Horizon testnet. (At evidence generation on 20 Dec 2026 the split was 450 claimed + 400 pending + 100 expired + 50 returned; the three pending envelopes, 400 XLM, expired at the deadline — the figures shown in the demo video.)
 
 A separate Final Quality Gate proof round (fresh keypairs, 5 + 7 XLM,
 180-second deadline) verified four things end to end:
