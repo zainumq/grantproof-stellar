@@ -106,7 +106,7 @@ same envelope reclaimed successfully after the deadline (ledger 6352621);
 (3) tampered amounts fail commitment verification (tests); (4) the public
 report cross-checked against every evidence transaction on Horizon
 (`node scripts/verify-horizon.mjs`, read-only, all checks pass,
-1000 = 450 + 400 + 100 + 50). Details:
+1000 = 450 + 400 + 100 + 50 at evidence generation on 20 Dec 2026; as of 27 Dec 2026, after the claim deadline, 1000 = 450 claimed + 0 pending + 500 expired + 50 returned). Details:
 [`testnet-evidence.md`](testnet-evidence.md#final-quality-gate-20-dec-2026-separate-proof-round)
 and [`docs/quality-gate-evidence.json`](docs/quality-gate-evidence.json).
 
@@ -158,7 +158,7 @@ Full recipient table, claim/reclaim hashes and explorer links:
   endpoint; early reclaim rejected then post-deadline reclaim successful on
   the same envelope; tampered list fails verification; public report
   cross-checked against Horizon (`node scripts/verify-horizon.mjs`, all
-  checks pass, 1000 = 450 + 400 + 100 + 50).
+  checks pass, 1000 = 450 + 400 + 100 + 50 at evidence generation on 20 Dec 2026; as of 27 Dec 2026, after the claim deadline, 1000 = 450 claimed + 0 pending + 500 expired + 50 returned).
 
 ## How to run
 
