@@ -1,5 +1,12 @@
 # GrantProof — Stellar testnet evidence (20 Dec 2026)
 
+> **Update 28 Dec 2026:** the three envelopes shown as `pending` below
+> (student-003/004/005, 400 XLM) expired unclaimed at the
+> 2026-12-27T12:12:40Z claim deadline. Current reconciliation, re-verified
+> against Horizon testnet on 28 Dec 2026 (`node scripts/verify-horizon.mjs`,
+> all checks pass): 1000 = 450 claimed + 0 pending + 500 expired +
+> 50 returned. The table below is the 20 Dec 2026 evidence snapshot.
+
 Network: **Stellar testnet only**. Demo keypairs, friendbot-funded testnet XLM,
 no real funds, not audited. Machine-readable copy: `src/testnet-evidence.json`
 (the public report reads it directly).

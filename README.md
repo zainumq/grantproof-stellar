@@ -87,7 +87,9 @@ ran on Stellar testnet: commitment memo-hash recorded before disbursement
 ledger 6349036, 2026-12-20T12:13:56Z / 19:13:56 WIB, by the organizer below —
 before the envelope ledgers 6349037/6349038), 8 claimable-balance envelopes created,
 3 recipients claimed, 1 envelope expired unclaimed, 1 was reclaimed by the
-organizer after expiry, 3 remain pending until 2026-12-27.
+organizer after expiry, and the 3 envelopes pending at evidence time
+(400 XLM) expired unclaimed at the 2026-12-27 claim deadline — final
+split 450 claimed + 0 pending + 500 expired + 50 returned.
 Two envelopes used an accelerated 150-second deadline so expiry + reclaim
 could be proven in one run. Full hashes, balance ids and explorer links:
 [`testnet-evidence.md`](testnet-evidence.md) and `src/testnet-evidence.json`
